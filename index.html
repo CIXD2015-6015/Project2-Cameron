@@ -1,33 +1,541 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>My first page</title>
-  <style>
-    :root {
-      --color-bg: #f6f5f1;
-      --color-surface: #ebe9e2;
-      --color-text: #14161a;
-      --color-accent: #2a3de8;
-    }
-    body {
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: system-ui, sans-serif;
-      padding: 2rem;
-    }
-    .button {
-      background: var(--color-accent);
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border: 0;
-      border-radius: 8px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAVE POINT</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #202020;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .screen {
+            display: none;
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            min-height: 600px;
+            margin: 30px auto;
+            padding: 60px 20px 35px;
+            box-sizing: border-box;
+            text-align: center;
+            background-color: #1b1729;
+            border-left: 20px solid #e7e5e9;
+            border-right: 20px solid #e7e5e9;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h1 {
+            color: #bd00f4;
+            font-size: 100px;
+            margin: 0 0 0px;
+        }
+
+        .question {
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-button {
+            background-color: white;
+            color: #bd00f4;
+            border: 4px solid #bd00f4;
+            border-radius: 30px;
+            padding: 8px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .main-button:hover {
+            box-shadow: 0 0 15px #bd00f4;
+        }
+
+        .crystal {
+            width: 125px;
+            height: 220px;
+            margin: 5px auto 15px;
+            filter: drop-shadow(0 0 10px #bd80ff);
+            animation: float 4s ease-in-out infinite;
+            transition: filter 1s ease;
+        }
+
+        .crystal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .carousel {
+            height: 230px;
+            width: 80%;
+            max-width: 650px;
+            margin: 20px auto 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .carousel-crystal {
+            width: 70px;
+            height: 130px;
+            transition: all 0.5s ease;
+        }
+
+        .carousel-crystal svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-crystal.selected {
+            width: 105px;
+            height: 185px;
+        }
+
+        .arrow {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 55px;
+        }
+
+        .arrow:hover {
+            color: #bd00f4;
+        }
+
+        textarea {
+            width: 55%;
+            height: 40px;
+            padding: 10px;
+            resize: vertical;
+            border: 2px solid #bd00f4;
+            background-color: #e7e5e9;
+            font-size: 15px;
+        }
+
+        .memory-grid {
+    width: 80%;
+    max-width: 650px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 25px;
+}
+
+        .memory {
+    width: 100%;
+    max-width: 130px;
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory img {
+    display: block;
+    width: 55px;
+    height: 95px;
+    object-fit: contain;
+}
+
+        .memory:hover {
+            transform: scale(1.1);
+        }
+
+        .memory-date {
+            display: block;
+            color: #bd00f4;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #1b1729;
+            border: 2px solid #bd00f4;
+            padding: 30px;
+            width: 80%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .screen {
+                width: 100%;
+                min-height: 600px;
+                padding-top: 75px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            textarea {
+                width: 80%;
+            }
+
+            .carousel {
+                width: 95%;
+            }
+
+            .memory-grid {
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.memory {
+    padding: 5px;
+}
+
+.memory img {
+    width: 45px;
+    height: 75px;
+}
+        }
+    </style>
 </head>
+
 <body>
-  <h1>Hello, I made this.</h1>
-  <p>One sentence about me.</p>
-  <button class="button">Click</button>
+
+    <section class="screen active" id="screen1">
+
+        <h1>SAVE POINT</h1>
+        <p class="question">What did you do today?</p>
+
+        <div class="crystal">
+    <img src="crystals/Purple Crystal.svg" alt="Purple Crystal">
+</div>
+
+        <button class="main-button" onclick="showScreen(2)">Save</button>
+
+    </section>
+
+    <section class="screen" id="screen2">
+
+        <h1>SAVE POINT</h1>
+        <p class="question">Which crystal resonates with you?</p>
+
+        <div class="carousel">
+
+            <button class="arrow" onclick="changeCrystal(-1)">‹</button>
+
+            <div class="carousel-crystal" id="leftCrystal"></div>
+
+            <div class="carousel-crystal selected" id="centerCrystal"></div>
+
+            <div class="carousel-crystal" id="rightCrystal"></div>
+
+            <button class="arrow" onclick="changeCrystal(1)">›</button>
+
+        </div>
+
+        <p id="crystalName">Purple</p>
+
+        <button class="main-button" onclick="showScreen(3)">Continue</button>
+
+    </section>
+
+    <section class="screen" id="screen3">
+
+        <h1>SAVE POINT</h1>
+        <p class="question">What is something you did today?</p>
+
+        <div class="crystal" id="todayCrystal"></div>
+
+        <textarea id="todayAnswer" aria-label="What did you do today?"></textarea>
+
+        <br>
+
+        <button class="main-button" onclick="nextQuestion()">Continue</button>
+
+    </section>
+
+    <section class="screen" id="screen4">
+
+        <h1>SAVE POINT</h1>
+        <p class="question">What are you planning to do tomorrow?</p>
+
+        <div class="crystal" id="tomorrowCrystal"></div>
+
+        <textarea id="tomorrowAnswer" aria-label="What are you planning to do tomorrow?"></textarea>
+
+        <br>
+
+        <button class="main-button" onclick="saveMemory()">Finish</button>
+
+    </section>
+
+    <section class="screen" id="screen5">
+
+        <h1>SAVE POINT</h1>
+        <p class="question">Look back...<br>Past four weeks</p>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+
+        <button class="main-button" onclick="showScreen(1)">Back</button>
+
+    </section>
+
+    <div class="popup" id="memoryPopup">
+
+        <div class="popup-content">
+
+            <h2 id="popupTitle">Saved Memory</h2>
+
+            <p><strong>What you did today:</strong></p>
+            <p id="popupToday"></p>
+
+            <p><strong>What you plan to do tomorrow:</strong></p>
+            <p id="popupTomorrow"></p>
+
+            <button class="main-button" onclick="closePopup()">Close</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const colors = [
+            { name: "Green", color: "#70c68b", light: "#b5e6b9", dark: "#34764e" },
+            { name: "Purple", color: "#a86bd0", light: "#e1b9f4", dark: "#592b78" },
+            { name: "Red", color: "#d47d79", light: "#ffd0c5", dark: "#813f49" },
+            { name: "Blue", color: "#72c9c0", light: "#d2f6ed", dark: "#317875" },
+            { name: "Yellow", color: "#c6c96b", light: "#f4f5c7", dark: "#6e7137" }
+        ];
+
+        let selected = 1;
+        let memories = JSON.parse(localStorage.getItem("savePointMemories") || "[]");
+
+        function makeCrystal(number) {
+
+    let crystalFiles = [
+        "Green Crystal.svg",
+        "Purple Crystal.svg",
+        "Red Crystal.svg",
+        "Blue Crystal.svg",
+        "Yellow Crystal.svg"
+    ];
+
+    return `
+        <img 
+            src="crystals/${crystalFiles[number]}" 
+            alt="${colors[number].name} crystal"
+            style="width: 100%; height: 100%; object-fit: contain;"
+        >
+    `;
+}
+
+        function showScreen(number) {
+
+            document.querySelectorAll(".screen").forEach(function(screen) {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("screen" + number).classList.add("active");
+
+            if (number === 2) {
+                updateCarousel();
+            }
+
+            if (number === 3 || number === 4) {
+    updateQuestionCrystals();
+}
+
+            if (number === 5) {
+                showMemories();
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function updateCarousel() {
+
+            let left = (selected + colors.length - 1) % colors.length;
+            let right = (selected + 1) % colors.length;
+
+            document.getElementById("leftCrystal").innerHTML = makeCrystal(left);
+            document.getElementById("centerCrystal").innerHTML = makeCrystal(selected);
+            document.getElementById("rightCrystal").innerHTML = makeCrystal(right);
+
+            document.getElementById("crystalName").textContent = colors[selected].name;
+        }
+
+        function changeCrystal(direction) {
+
+            selected = selected + direction;
+
+            if (selected < 0) {
+                selected = colors.length - 1;
+            }
+
+            if (selected >= colors.length) {
+                selected = 0;
+            }
+
+            updateCarousel();
+        }
+
+        function updateQuestionCrystals() {
+
+            let artwork = makeCrystal(selected);
+
+            document.getElementById("todayCrystal").innerHTML = artwork;
+            document.getElementById("tomorrowCrystal").innerHTML = artwork;
+        }
+
+        function makeGlow(element, amount) {
+
+            element.style.filter =
+                "drop-shadow(0 0 " + amount + "px #d68aff)";
+        }
+
+        function nextQuestion() {
+
+            let answer = document.getElementById("todayAnswer").value.trim();
+
+            if (answer === "") {
+                alert("Please write something first!");
+                return;
+            }
+
+            updateQuestionCrystals();
+
+            makeGlow(document.getElementById("todayCrystal"), 22);
+            makeGlow(document.getElementById("tomorrowCrystal"), 22);
+
+            showScreen(4);
+        }
+
+        function saveMemory() {
+
+            let today = document.getElementById("todayAnswer").value.trim();
+            let tomorrow = document.getElementById("tomorrowAnswer").value.trim();
+
+            if (tomorrow === "") {
+                alert("Please write something for tomorrow!");
+                return;
+            }
+
+            let memory = {
+                date: new Date().toISOString(),
+                color: selected,
+                today: today,
+                tomorrow: tomorrow
+            };
+
+            memories.unshift(memory);
+
+            localStorage.setItem("savePointMemories", JSON.stringify(memories));
+
+            makeGlow(document.getElementById("tomorrowCrystal"), 35);
+
+            document.getElementById("todayAnswer").value = "";
+            document.getElementById("tomorrowAnswer").value = "";
+
+            showScreen(5);
+        }
+
+        function showMemories() {
+
+            let grid = document.getElementById("memoryGrid");
+
+            grid.innerHTML = "";
+
+            let recentMemories = memories.filter(function(memory) {
+                let age = Date.now() - new Date(memory.date).getTime();
+                return age <= 28 * 24 * 60 * 60 * 1000;
+            });
+
+            if (recentMemories.length === 0) {
+                grid.innerHTML = "<p>No memories saved yet.</p>";
+                return;
+            }
+
+            recentMemories.forEach(function(memory) {
+
+                let button = document.createElement("button");
+
+                button.className = "memory";
+
+                let date = new Date(memory.date).toLocaleDateString();
+
+                button.innerHTML =
+                    makeCrystal(memory.color) +
+                    '<span class="memory-date">' + date + '</span>';
+
+                button.onclick = function() {
+                    openMemory(memory);
+                };
+
+                grid.appendChild(button);
+
+            });
+
+        }
+
+        function openMemory(memory) {
+
+            document.getElementById("popupTitle").textContent =
+                colors[memory.color].name + " Crystal";
+
+            document.getElementById("popupToday").textContent = memory.today;
+
+            document.getElementById("popupTomorrow").textContent = memory.tomorrow;
+
+            document.getElementById("memoryPopup").style.display = "flex";
+        }
+
+        function closePopup() {
+
+            document.getElementById("memoryPopup").style.display = "none";
+
+        }
+
+        updateCarousel();
+
+    </script>
+
 </body>
 </html>
