@@ -89,31 +89,35 @@
         }
 
         .carousel {
-            height: 230px;
-            width: 80%;
-            max-width: 650px;
-            margin: 20px auto 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
+    height: 230px;
+    width: 80%;
+    max-width: 650px;
+    margin: 20px auto 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
 
-        .carousel-crystal {
-            width: 70px;
-            height: 130px;
-            transition: all 0.5s ease;
-        }
+.carousel-crystal {
+    width: 70px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+}
 
-        .carousel-crystal svg {
-            width: 100%;
-            height: 100%;
-        }
+.carousel-crystal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
-        .carousel-crystal.selected {
-            width: 105px;
-            height: 185px;
-        }
+.carousel-crystal.selected {
+    width: 105px;
+    height: 185px;
+}
 
         .arrow {
             background: none;
@@ -215,8 +219,23 @@
             }
 
             .carousel {
-                width: 95%;
-            }
+    width: 100%;
+    gap: 5px;
+}
+
+.carousel-crystal {
+    width: 55px;
+    height: 110px;
+}
+
+.carousel-crystal.selected {
+    width: 85px;
+    height: 155px;
+}
+
+.arrow {
+    font-size: 40px;
+}
 
             .memory-grid {
     width: 100%;
@@ -240,7 +259,7 @@
 
     <section class="screen active" id="screen1">
 
-        <h1>is this working</h1>
+        <h1>SAVE POINT</h1>
         <p class="question">What did you do today?</p>
 
         <div class="crystal">
